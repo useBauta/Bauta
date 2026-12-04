@@ -1212,7 +1212,7 @@
   Stage.prototype.layout = function () {
     var root = this.root, w = root.clientWidth, h = root.clientHeight;
     if (w < 2 || h < 2) return false;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var fx = parseFocus(window.getComputedStyle(root).getPropertyValue('--stage-focus-x'), w);
     var key = [w, h, dpr, fx].join('|');
     if (key === this.key) return false;
@@ -1410,6 +1410,8 @@
   Stage.prototype.tick = function (now) {
     this.raf = 0;
     if (!this.running) return;
+    // Draw at most ~60 times a second, so 120/144/240 Hz screens do not redraw the canvases 2-4x as often.
+    if (this.last && now - this.last < 15) { this.raf = window.requestAnimationFrame(this.tickBound); return; }
     var dt = this.last ? Math.min(50, now - this.last) : 16;
     this.last = now;
     this.t += dt;

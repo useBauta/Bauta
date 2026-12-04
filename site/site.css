@@ -179,9 +179,7 @@ code.ph { background: var(--placeholder-bg); color: var(--placeholder); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(11, 14, 20, .72);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
-  backdrop-filter: saturate(140%) blur(14px);
+  background: rgba(11, 14, 20, .94);
   opacity: 0;
   transition: opacity 400ms var(--ease);
 }
@@ -217,9 +215,7 @@ code.ph { background: var(--placeholder-bg); color: var(--placeholder); }
   padding: 3px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(18, 23, 34, .5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(18, 23, 34, .88);
 }
 .nav a {
   position: relative;
@@ -899,7 +895,7 @@ html.motion { scroll-behavior: smooth; }
 
 /* The wordmark lights up column by column, then the copy rises in. */
 html.motion .wm--hero .wm-lit circle {
-  animation: wm-on 380ms var(--ease) both, wm-wave 9s ease-in-out 2.4s infinite;
+  animation: wm-on 380ms var(--ease) both, wm-wave 9s ease-in-out 2.4s 1;
   animation-delay: calc(100ms + var(--c) * 20ms), calc(2.4s + var(--c) * 34ms);
 }
 html.motion .hero .rise {
