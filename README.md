@@ -175,7 +175,6 @@ Checked live on 4 Dec 2026 with Claude Code 2.1.310 and Venice's `deepseek-v4-1-
 - The idea of a local router for Claude Code comes from [claude-code-router](https://github.com/musistudio/claude-code-router), which Venice's own docs recommend.
 - Secret patterns inspired by open-source scanners like gitleaks.
 
-*Bauta is an independent open-source project. It is not affiliated with or endorsed by Venice, Anthropic or OpenAI.*
 
 The *bauta* is the classic Venetian mask that let its wearer speak and act anonymously.
 
