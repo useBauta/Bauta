@@ -105,6 +105,21 @@ test('Claude Code passthrough: secret never reaches Anthropic, answer comes back
   assert.equal(text, `Token: ${SECRET} ok`);
 });
 
+test('an email inside the system prompt is masked before it reaches Anthropic', async () => {
+  const EMAIL = 'dana@studio.invalid';
+  anthropic.handler = (call, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ id: 'm2', type: 'message', role: 'assistant', content: [{ type: 'text', text: 'hi' }], stop_reason: 'end_turn', usage: { input_tokens: 5, output_tokens: 1 } }));
+  };
+  const body = claudeRequest({ stream: false, system: [{ type: 'text', text: `# userEmail\nThe user's email address is ${EMAIL}.` }], messages: [{ role: 'user', content: 'Say hi.' }] });
+  const res = await post('/v1/messages', body);
+  assert.equal(res.status, 200);
+  await res.text();
+  const sent = JSON.stringify(anthropic.calls.at(-1).body);
+  assert.ok(!sent.includes(EMAIL), 'email leaked to Anthropic');
+  assert.match(sent, /\[\[BAUTA_EMAIL_\d+\]\]/);
+});
+
 test('Claude Code fallback: Anthropic 429 → Venice, translated both ways, tool input restored', async () => {
   anthropic.handler = (call, res) => {
     res.writeHead(429, { 'content-type': 'application/json' });

@@ -146,7 +146,7 @@ Example `bauta.config.json`:
 - **Local only.** Bauta listens on `127.0.0.1` and refuses requests from other hosts and from web pages (Origin/Host checks), so websites can't use it.
 - **Nothing stored.** No database, no logs of content, no telemetry. The dashboard shows metadata only (model, timing, counts), never prompts or answers.
 - **Your credentials stay yours.** Your Anthropic/OpenAI login is passed straight to that provider and is never sent to Venice. Bauta only ever sends its own `VENICE_API_KEY` to Venice, never the key your tool sends.
-- **Zero dependencies.** Plain Node.js, about 1,200 lines you can read in one sitting.
+- **Zero dependencies.** Plain Node.js, about 1,350 lines you can read in one sitting, with 18 automated tests.
 
 **Be aware:**
 
@@ -154,6 +154,14 @@ Example `bauta.config.json`:
 - Masking changes what the model sees. If a task needs the *actual* secret value (for example "what does this key start with?"), the model only sees the placeholder.
 - On fallback, Venice receives the same **masked** prompt your provider would have. Venice states it keeps no prompts or responses. See [Venice's privacy docs](https://docs.venice.ai/overview/privacy).
 - Claude's "thinking" blocks are left untouched (they're cryptographically signed), so placeholders can appear there.
+
+## Tested
+
+Checked live on 4 Dec 2026 with Claude Code 2.1.310 and Venice's `deepseek-v4-1-flash`:
+
+- **Private mode:** Claude Code fixed a failing test and wrote files through Bauta, with every model request on Venice. Streaming and tool calls worked, and the real key came back inside the files it wrote.
+- **Fallback:** with the Anthropic API answering 429, the same masked requests continued on Venice and the session finished. The 429 side never received the real key.
+- **Claude Code's own prompt:** in this run, Claude Code's system prompt contained an account email. Bauta masked it like any other email.
 
 ## Roadmap
 

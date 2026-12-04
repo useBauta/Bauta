@@ -40,16 +40,23 @@ function banner() {
 
 function setupText(cfg) {
   const url = `http://${cfg.host}:${cfg.port}`;
-  return `${bold('Connect your agent')}
-
-  ${gold('Claude Code')}
+  const claude = cfg.mode === 'private'
+    ? `  ${gold('Claude Code (private mode: every model request goes to Venice)')}
+    PowerShell:  ${blue(`$env:ANTHROPIC_BASE_URL="${url}"; $env:ANTHROPIC_API_KEY="bauta"; claude`)}
+    macOS/Linux: ${blue(`ANTHROPIC_BASE_URL=${url} ANTHROPIC_API_KEY=bauta claude`)}
+    ANTHROPIC_API_KEY can be any value: nothing is sent to Anthropic.
+`
+    : `  ${gold('Claude Code')}
     PowerShell:  ${blue(`$env:ANTHROPIC_BASE_URL="${url}"; claude`)}
     macOS/Linux: ${blue(`ANTHROPIC_BASE_URL=${url} claude`)}
     Uses your normal Claude login. When you hit a limit, Bauta continues on Venice.
 
   ${gold('Claude Code on Venice models only (every model request goes to Venice)')}
     Start Bauta with ${blue('BAUTA_MODE=private')}, then set ${blue('ANTHROPIC_API_KEY=bauta')} (any value) and the base URL above.
+`;
+  return `${bold('Connect your agent')}
 
+${claude}
   ${gold('Cline, OpenClaw, Hermes, aider: OpenAI-compatible tools on this computer')}
     Base URL: ${blue(`${url}/v1`)}   Model: ${blue(cfg.veniceModel)} (or any Venice model ID)
     Requests go to Venice by default. Set ${blue('BAUTA_OPENAI_PRIMARY=openai')} to use your OpenAI key first.

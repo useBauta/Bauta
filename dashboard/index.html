@@ -395,7 +395,7 @@
     $('#demoPill').hidden = false;
     setMeta({ mode: 'auto', venice: true, veniceModel: 'deepseek-v4-1-flash' });
     $('#liveDot').classList.add('live'); $('#liveText').textContent = 'live';
-    const s = { version: '0.1.0', startedAt: Date.now() - 41 * 60000, requests: 0, byTarget: {}, fallbacks: 0, uniqueSecrets: 0, uniquePii: 0, privateTokens: 0, totalTokens: 0 };
+    const s = { version: '0.1.1', startedAt: Date.now() - 41 * 60000, requests: 0, byTarget: {}, fallbacks: 0, uniqueSecrets: 0, uniquePii: 0, privateTokens: 0, totalTokens: 0 };
     renderStats(s);
     let n = 0, limited = false;
     const tick = () => {

@@ -174,7 +174,7 @@
   var INK = ['#ffb547', 'rgba(201,138,46,.95)', '#ffdc9c', '#ffb547', 'rgba(107,74,26,.9)'];
   var ELL = '…', MID = '·', GEM = '◆';
   var SCRAMBLE = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>?@$';
-  var HEAD = 'BAUTA v0.1.0 ' + MID + ' 127.0.0.1:8787';
+  var HEAD = 'BAUTA v0.1.1 ' + MID + ' 127.0.0.1:8787';
 
   function cut() { return Array.prototype.join.call(arguments, '') + ELL; }
 
